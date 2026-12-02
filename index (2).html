@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pick and Roll Bread — Family Bakery | Fresh Breads, Cakes, Cookies & Pastries</title>
+<meta name="description" content="Pick and Roll Bread is a family bakery serving fresh breads, custom cakes, cookies and pastries daily. Browse our menu, see photos, read reviews, and order ahead for pickup." />
+<style>
+:root{
+  --cream:#FFF8EF;
+  --cream2:#FDF0DC;
+  --brown:#4A2E20;
+  --brown-light:#7A5A44;
+  --amber:#D9822B;
+  --amber-dark:#B96818;
+  --green:#3F7A4E;
+  --pink:#F9DCC4;
+  --white:#ffffff;
+  --radius:18px;
+  --shadow:0 10px 30px rgba(74,46,32,.12);
+  --max:1100px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:var(--cream);
+  color:var(--brown);
+  line-height:1.6;
+  font-size:17px;
+}
+a{color:inherit}
+.skip-link{
+  position:absolute;left:-999px;top:0;background:var(--brown);color:#fff;padding:12px 18px;z-index:200;border-radius:0 0 12px 0;
+}
+.skip-link:focus{left:0}
+/* Header */
+header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,248,239,.96);
+  backdrop-filter:blur(10px);
+  border-bottom:2px solid #EDDCC3;
+}
+.nav-wrap{
+  max-width:var(--max);margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 20px;gap:12px;
+}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800}
+.brand-mark{
+  width:48px;height:48px;border-radius:14px;
+  background:var(--brown);color:#fff;display:grid;place-items:center;font-size:26px;
+}
+.brand small{display:block;font-weight:600;color:var(--brown-light);font-size:13px;letter-spacing:.04em}
+.brand strong{font-size:20px;line-height:1}
+nav.main-nav{display:flex;gap:6px;align-items:center}
+nav.main-nav a{
+  text-decoration:none;font-weight:650;padding:10px 14px;border-radius:999px;white-space:nowrap;
+}
+nav.main-nav a:hover, nav.main-nav a.active{background:var(--brown);color:#fff}
+.btn{
+  display:inline-block;border:0;cursor:pointer;text-decoration:none;
+  background:var(--amber);color:#fff;font-weight:800;
+  padding:14px 24px;border-radius:999px;font-size:17px;
+  box-shadow:0 6px 0 var(--amber-dark);
+  transition:transform .1s;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--amber-dark)}
+.btn-secondary{background:var(--brown);box-shadow:0 6px 0 #2A1B12}
+.btn-outline{background:#fff;color:var(--brown);box-shadow:inset 0 0 0 2px var(--brown)}
+.hamburger{display:none;background:var(--brown);color:#fff;border:0;border-radius:12px;font-size:22px;padding:8px 14px}
+/* Layout */
+main{max-width:var(--max);margin:0 auto;padding:0 20px}
+section{padding:56px 0;scroll-margin-top:90px}
+.eyebrow{
+  display:inline-block;background:#fff;border:2px solid #EDDCC3;
+  padding:6px 14px;border-radius:999px;font-size:14px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+}
+h1{font-size:clamp(36px,6vw,62px);line-height:1.05;margin:18px 0 12px}
+h2{font-size:clamp(28px,4vw,40px);margin:12px 0 8px;line-height:1.15}
+.lead{font-size:19px;color:var(--brown-light);max-width:680px}
+.card{
+  background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);
+  border:1px solid #F0DDC0;
+}
+/* Hero */
+.hero{
+  display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;
+  padding:36px 0 10px;
+}
+.hero-visual{
+  background:linear-gradient(135deg,#F9DCC4,#F6B26B 60%,#D9822B);
+  border-radius:28px;min-height:420px;display:grid;place-items:center;
+  position:relative;overflow:hidden;border:4px solid #fff;box-shadow:var(--shadow);
+}
+.hero-visual .big{font-size:130px;filter:drop-shadow(0 12px 12px rgba(0,0,0,.2))}
+.hero-badges{position:absolute;bottom:16px;left:16px;right:16px;display:flex;gap:10px;flex-wrap:wrap}
+.pill{background:#fff;border-radius:999px;padding:8px 14px;font-weight:750;font-size:14px;box-shadow:var(--shadow)}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.hours-banner{margin-top:18px;background:#EAF5EC;border:2px solid #B9D9BF;border-radius:14px;padding:12px 16px;font-weight:650}
+.quick-links{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px 0}
+.quick-links a{background:#fff;border-radius:16px;padding:16px;text-align:center;text-decoration:none;border:2px solid #EDDCC3;font-weight:800}
+.quick-links a span{font-size:28px;display:block}
+/* Menu */
+.filter-bar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.filter-btn{border:2px solid var(--brown);background:#fff;padding:10px 18px;border-radius:999px;font-weight:800;cursor:pointer}
+.filter-btn.active{background:var(--brown);color:#fff}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.menu-item{padding:18px;display:flex;flex-direction:column;gap:8px}
+.menu-item .emoji{font-size:44px}
+.menu-item h3{margin:0;font-size:19px}
+.price{font-weight:900;color:var(--amber-dark);font-size:18px}
+.menu-item p{margin:0;color:var(--brown-light);font-size:15px;flex:1}
+.add-btn{margin-top:8px;background:var(--cream2);border:2px dashed var(--amber-dark);border-radius:12px;padding:10px;font-weight:800;cursor:pointer}
+.add-btn:hover{background:var(--amber);color:#fff;border-style:solid}
+/* Gallery */
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.g-item{border-radius:18px;min-height:200px;display:flex;flex-direction:column;justify-content:end;padding:16px;color:#fff;font-weight:800;text-shadow:0 2px 8px rgba(0,0,0,.4);box-shadow:var(--shadow)}
+.g1{background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.65)),linear-gradient(135deg,#8B5A2B,#D9822B)}
+.g2{background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.65)),linear-gradient(135deg,#C96F4A,#7A2E2E)}
+.g3{background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.65)),linear-gradient(135deg,#9C7A3C,#4A2E20)}
+.g4{background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.65)),linear-gradient(135deg,#3F7A4E,#1E4026)}
+.g5{background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.65)),linear-gradient(135deg,#B96818,#E8B86B)}
+.g6{background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.65)),linear-gradient(135deg,#7A5A44,#F9DCC4)}
+.g-emoji{font-size:56px;text-shadow:none}
+/* Reviews */
+.reviews-wrap{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.review{padding:22px}
+.stars{color:#D9822B;letter-spacing:2px}
+.review-controls{display:flex;gap:10px;margin-top:16px;align-items:center}
+/* Story */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.story ul{padding-left:20px}
+/* Order */
+.order-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:start}
+form.order-form{padding:24px;display:grid;gap:12px}
+label{font-weight:750;font-size:15px}
+input,select,textarea{
+  width:100%;padding:13px 14px;border-radius:12px;border:2px solid #E6CFA9;font-size:16px;font-family:inherit;background:#fff;
+}
+input:focus,select:focus,textarea:focus{outline:3px solid #F6C177;border-color:var(--amber)}
+.cart{padding:24px;position:sticky;top:100px}
+.cart-item{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed #E6CFA9}
+.success{display:none;background:#EAF5EC;border:2px solid var(--green);border-radius:14px;padding:16px;margin-top:12px}
+/* Contact */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.contact-grid div{padding:20px}
+/* Footer */
+footer{margin-top:30px;background:var(--brown);color:#FDF0DC;padding:36px 20px;border-radius:28px 28px 0 0}
+.footer-inner{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:20px}
+footer a{color:#F9DCC4}
+#toTop{
+  position:fixed;right:18px;bottom:18px;background:var(--brown);color:#fff;border:0;
+  width:52px;height:52px;border-radius:50%;font-size:22px;cursor:pointer;display:none;box-shadow:var(--shadow)
+}
+@media(max-width:900px){
+  .hero,.story,.order-layout{grid-template-columns:1fr}
+  .menu-grid,.gallery-grid,.reviews-wrap,.contact-grid{grid-template-columns:1fr 1fr}
+  .quick-links{grid-template-columns:1fr 1fr}
+  nav.main-nav{display:none;position:absolute;top:72px;left:12px;right:12px;background:#fff;flex-direction:column;padding:12px;border-radius:18px;box-shadow:var(--shadow);border:2px solid #EDDCC3}
+  nav.main-nav.open{display:flex}
+  .hamburger{display:block}
+  .cart{position:static}
+}
+@media(max-width:560px){
+  .menu-grid,.gallery-grid,.reviews-wrap,.contact-grid{grid-template-columns:1fr}
+  .footer-inner{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header>
+  <div class="nav-wrap">
+    <a class="brand" href="#home" aria-label="Pick and Roll Bread home">
+      <span class="brand-mark">🍞</span>
+      <span><strong>Pick and Roll Bread</strong><small>FAMILY BAKERY • FRESH DAILY</small></span>
+    </a>
+    <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <a href="#home" class="active">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#story">Our Story</a>
+      <a href="#order">Order</a>
+      <a href="#visit">Visit Us</a>
+    </nav>
+    <a href="#order" class="btn" style="padding:10px 18px">Order Now</a>
+  </div>
+</header>
+
+<main id="main">
+<!-- HOME -->
+<section id="home" style="padding-bottom:10px">
+  <div class="hero">
+    <div>
+      <span class="eyebrow">👋 Welcome to our family bakery</span>
+      <h1>Warm bread, happy family.</h1>
+      <p class="lead">Pick and Roll Bread bakes <strong>sourdoughs, custom cakes, chewy cookies & buttery pastries</strong> fresh every morning — just like home, only bigger.</p>
+      <div class="hero-cta">
+        <a href="#order" class="btn">🧺 Order for Pickup</a>
+        <a href="#menu" class="btn btn-outline">View Menu</a>
+      </div>
+      <div class="hours-banner" id="openBanner">🕗 Open Today: 7:00 AM – 6:00 PM • Call us for same-day pickup!</div>
+    </div>
+    <div class="hero-visual" role="img" aria-label="Fresh baked bread, cakes and pastries">
+      <div style="text-align:center">
+        <div class="big">🥖🎂🍪🥐</div>
+        <div style="background:#fff;border-radius:14px;padding:10px 16px;margin-top:10px;font-weight:800">Baked fresh at 5 AM daily</div>
+      </div>
+      <div class="hero-badges">
+        <span class="pill">⭐ 4.9 loved by neighbors</span>
+        <span class="pill">👨‍👩‍👧 Family-owned</span>
+        <span class="pill">🎂 Custom cakes</span>
+      </div>
+    </div>
+  </div>
+  <div class="quick-links" aria-label="Quick navigation">
+    <a href="#menu"><span>📋</span>1. Browse Menu</a>
+    <a href="#gallery"><span>📸</span>2. See Photos</a>
+    <a href="#reviews"><span>💬</span>3. Read Reviews</a>
+    <a href="#order"><span>🧺</span>4. Order Ahead</a>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <span class="eyebrow">📋 Our Menu</span>
+  <h2>Simple menu, everything fresh</h2>
+  <p class="lead">Tap a category to filter. Tap “+ Add” to start your pickup order — easy on phone or computer.</p>
+  <div class="filter-bar" role="group" aria-label="Filter menu">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="breads">🍞 Breads</button>
+    <button class="filter-btn" data-filter="cakes">🎂 Cakes</button>
+    <button class="filter-btn" data-filter="cookies">🍪 Cookies</button>
+    <button class="filter-btn" data-filter="pastries">🥐 Pastries</button>
+  </div>
+  <div class="menu-grid" id="menuGrid">
+    <div class="card menu-item" data-cat="breads"><div class="emoji">🍞</div><h3>Classic Sourdough</h3><div class="price">$7.50</div><p>Crusty outside, soft inside. 48-hour ferment.</p><button class="add-btn" data-name="Classic Sourdough" data-price="7.5">+ Add to Order</button></div>
+    <div class="card menu-item" data-cat="breads"><div class="emoji">🥖</div><h3>French Baguette (2-pack)</h3><div class="price">$6.00</div><p>Baked twice daily. Crackly & buttery.</p><button class="add-btn" data-name="French Baguette 2-pack" data-price="6">+ Add to Order</button></div>
+    <div class="card menu-item" data-cat="breads"><div class="emoji">🍞</div><h3>Honey Whole Wheat</h3><div class="price">$6.50</div><p>Soft sandwich loaf, lightly sweet.</p><button class="add-btn" data-name="Honey Whole Wheat" data-price="6.5">+ Add to Order</button></div>
+    <div class="card menu-item" data-cat="breads"><div class="emoji">🥯</div><h3>Butter Brioche Rolls (6)</h3><div class="price">$8.00</div><p>Pillowy rolls for dinners & sliders.</p><button class="add-btn" data-name="Butter Brioche Rolls" data-price="8">+ Add to Order</button></div>
+    <div class="card menu-item" data-cat="cakes"><div class="emoji">🎂</div><h3>Vanilla Celebration Cake</h3><div class="price">from $38</div><p>8-inch, vanilla bean + buttercream. Custom message free.</p><button class="add-btn" data-name="Vanilla Celebration Cake" data-price="38">+ Add to Order</button></div>
+    <div class="card menu-item" data-cat="cakes"><div class="emoji">🍫</div><h3>Chocolate Fudge Cake</h3><div class="price">from $42</div><p>Rich cocoa, ganache drip. Crowd favorite.</p><button class="add-btn" data-name="Chocolate Fudge Cake" data-price="42">+ Add to Order</button></div>
+    <div class="card menu-item" data-cat="cakes"><div class="emoji">🧁</div><h3>Cupcakes (Box of 6)</h3><div class="price">$18.00</div><p>Mix & match: vanilla, chocolate, red velvet, lemon.</p><button class="add-btn" data-name="Cupcakes Box of 6" data-price="18">+ Add to Order</button></div>
+    <div class="card menu-item" data-cat="cakes"><div class="emoji">🥕</div><h3>Carrot Cream Cheese Cake</h3><div class="price">from $40</div><p>Spiced, walnuts, tangy frosting.</p><button class="add-btn" data-name="Carrot Cream Cheese Cake" data-price="40">+ Add to Order</button></div>
+    <div class="card menu-item" data-cat="cookies"><div class="emoji">🍪</div><h3>Choc Chip Cookies (4)</h3><div class="price">$9.00</div><p>Crispy edges, gooey center, sea salt.</p><button class="add-btn" data-name="Choc Chip Cookies x4" data-price="9">+ Add to Order</button></div>
+    <div class="card menu-item" data-cat="cookies"><div class="emoji">🤎</div><h3>Fudge Brownies (4)</h3><div class="price">$10.00</div><p>Extra chocolatey, baked in-house.</p><button class="add-btn" data-name="Fudge Brownies x4" data-price="10">+ Add to Order</button></div>
+    <div class="card menu-item" data-cat="cookies"><div class="emoji">🥜</div><h3>Oatmeal Raisin / Peanut Butter (4)</h3><div class="price">$8.50</div><p>Old-fashioned & chewy.</p><button class="add-btn" data-name="Oatmeal / PB Cookies x4" data-price="8.5">+ Add to Order</button></div>
+    <div class="card menu-item" data-cat="pastries"><div class="emoji">🥐</div><h3>Butter Croissant</h3><div class="price">$4.25</div><p>Flaky, 27 layers, French butter.</p><button class="add-btn" data-name="Butter Croissant" data-price="4.25">+ Add to Order</button></div>
+    <div class="card menu-item" data-cat="pastries"><div class="emoji">🫐</div><h3>Blueberry Muffin</h3><div class="price">$4.00</div><p>Bursting with berries, streusel top.</p><button class="add-btn" data-name="Blueberry Muffin" data-price="4">+ Add to Order</button></div>
+    <div class="card menu-item" data-cat="pastries"><div class="emoji">🍩</div><h3>Cinnamon Roll</h3><div class="price">$5.50</div><p>Warm, gooey, cream cheese glaze. Weekend must!</p><button class="add-btn" data-name="Cinnamon Roll" data-price="5.5">+ Add to Order</button></div>
+    <div class="card menu-item" data-cat="pastries"><div class="emoji">🥧</div><h3>Apple Turnover</h3><div class="price">$5.00</div><p>Flaky pastry, spiced apples.</p><button class="add-btn" data-name="Apple Turnover" data-price="5">+ Add to Order</button></div>
+  </div>
+  <p style="margin-top:14px;background:#fff;padding:12px 16px;border-radius:12px;border:2px solid #EDDCC3">🎂 <strong>Need a custom cake?</strong> Birthdays, weddings & graduations — order <strong>48 hours ahead</strong> in the form below and write your message in “Notes.”</p>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <span class="eyebrow">📸 Gallery</span>
+  <h2>Fresh from our oven</h2>
+  <p class="lead">A peek at what comes out every morning.</p>
+  <div class="gallery-grid">
+    <div class="g-item g1"><div class="g-emoji">🥖</div><div>Morning Baguettes<br><small>Crusty & warm by 7 AM</small></div></div>
+    <div class="g-item g2"><div class="g-emoji">🎂</div><div>Custom Birthday Cakes<br><small>Made to order in 48 hrs</small></div></div>
+    <div class="g-item g3"><div class="g-emoji">🍪</div><div>Chewy Cookies<br><small>Baked in small batches</small></div></div>
+    <div class="g-item g4"><div class="g-emoji">🥐</div><div>Buttery Croissants<br><small>27 flaky layers</small></div></div>
+    <div class="g-item g5"><div class="g-emoji">🧁</div><div>Cupcake Boxes<br><small>Perfect for parties</small></div></div>
+    <div class="g-item g6"><div class="g-emoji">👨‍👩‍👧</div><div>Our Family Bakers<br><small>Three generations strong</small></div></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <span class="eyebrow">💬 Reviews</span>
+  <h2>Neighbors love us</h2>
+  <div class="reviews-wrap" id="reviewsWrap">
+    <div class="card review"><div class="stars">★★★★★</div><p>“Best sourdough in town! Crusty, fresh, and the staff remembers our names. We come every Saturday.”</p><strong>— Maria G.</strong><br><small>Regular since 2021</small></div>
+    <div class="card review"><div class="stars">★★★★★</div><p>“Ordered my daughter’s birthday cake — vanilla with pink buttercream. Beautiful AND delicious. Easy pickup!”</p><strong>— James T.</strong><br><small>Birthday order</small></div>
+    <div class="card review"><div class="stars">★★★★★</div><p>“Cinnamon rolls are dangerous! Warm, gooey, perfect. Website ordering made pickup so fast.”</p><strong>— Aisha K.</strong><br><small>Weekend regular</small></div>
+  </div>
+  <div class="review-controls">
+    <button class="btn btn-secondary" onclick="alert('Thank you! Please tell us in person or by phone — online reviews coming soon!')">⭐ Leave a Review</button>
+    <span style="color:var(--brown-light)">4.9 average from 300+ happy customers</span>
+  </div>
+</section>
+
+<!-- STORY -->
+<section id="story">
+  <span class="eyebrow">❤️ Our Story</span>
+  <h2>A family recipe, baked with love</h2>
+  <div class="story">
+    <div class="card" style="padding:24px">
+      <p>Hi! We’re the family behind <strong>Pick and Roll Bread</strong>. Grandma started baking sourdough in her kitchen 30 years ago. Today her kids and grandkids bake every loaf, cake, and cookie from scratch — no mixes, no shortcuts.</p>
+      <ul>
+        <li>🌾 <strong>Real ingredients:</strong> flour, butter, farm eggs, real vanilla</li>
+        <li>⏰ <strong>Baked fresh daily:</strong> ovens on at 5 AM, sold out often by 3 PM</li>
+        <li>🎂 <strong>Custom orders welcome:</strong> cakes, cookie trays, wedding bread</li>
+        <li>🤝 <strong>Community first:</strong> day-old bread donated locally</li>
+      </ul>
+    </div>
+    <div class="card" style="padding:24px;background:var(--brown);color:#fff;border-color:var(--brown)">
+      <h3 style="margin-top:0">Why “Pick and Roll”?</h3>
+      <p>Because baking is a team sport in our house — one person picks the recipe, we all roll up our sleeves! Like a perfect pick-and-roll in basketball: simple, smart, and it just works.</p>
+      <p><strong>Come taste the teamwork. 🍞🏀</strong></p>
+      <a href="#visit" class="btn" style="margin-top:8px">Visit Our Bakery</a>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER -->
+<section id="order">
+  <span class="eyebrow">🧺 Order Ahead</span>
+  <h2>Order for pickup — no waiting</h2>
+  <p class="lead">1. Tap “+ Add” on the menu above (or pick below). 2. Fill in your name & pickup time. 3. We’ll have it warm and ready!</p>
+  <div class="order-layout">
+    <form class="card order-form" id="orderForm" novalidate>
+      <div>
+        <label for="name">Your name *</label>
+        <input id="name" required placeholder="e.g. Sarah Miller" />
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div><label for="phone">Phone *</label><input id="phone" required type="tel" placeholder="(555) 123-4567" /></div>
+        <div><label for="date">Pickup date *</label><input id="date" required type="date" /></div>
+      </div>
+      <div>
+        <label for="time">Pickup time *</label>
+        <select id="time" required>
+          <option value="">Choose a time…</option>
+          <option>Morning (8–11 AM)</option>
+          <option>Midday (11 AM–2 PM)</option>
+          <option>Afternoon (2–5 PM)</option>
+        </select>
+      </div>
+      <div>
+        <label for="notes">Notes (cake message, allergies, etc.)</label>
+        <textarea id="notes" rows="3" placeholder="e.g. Happy Birthday Emma! Nut allergy — please confirm ingredients."></textarea>
+      </div>
+      <button type="submit" class="btn" style="width:100%">✅ Place Pickup Order</button>
+      <div class="success" id="successBox">🎉 Thank you! Your order was received. We’ll call/text to confirm. Show this page at pickup. Order #<span id="orderNum"></span></div>
+    </form>
+    <div class="card cart">
+      <h3 style="margin-top:0">🧾 Your Order</h3>
+      <div id="cartItems"><p style="color:var(--brown-light)">Your basket is empty. Tap “+ Add” on any menu item!</p></div>
+      <div style="display:flex;justify-content:space-between;font-weight:900;font-size:20px;margin-top:12px;border-top:2px solid var(--brown);padding-top:12px">
+        <span>Total:</span><span id="cartTotal">$0.00</span>
+      </div>
+      <button class="btn btn-outline" id="clearCart" style="width:100%;margin-top:12px">Clear basket</button>
+      <p style="font-size:14px;color:var(--brown-light)">💵 Pay at pickup — cash, card & Venmo. Custom cakes need 48 hrs notice.</p>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section id="visit">
+  <span class="eyebrow">📍 Visit Us</span>
+  <h2>Come say hi — it smells amazing</h2>
+  <div class="contact-grid">
+    <div class="card"><h3>🏠 Address</h3><p>123 Main Street<br>Your Town, USA<br><a href="https://maps.google.com/?q=123+Main+Street" target="_blank" rel="noopener">Get Directions →</a></p><p style="font-size:14px;color:var(--brown-light)">✏️ Replace with your real address</p></div>
+    <div class="card"><h3>🕗 Hours</h3><p><strong>Mon–Fri:</strong> 7 AM – 6 PM<br><strong>Sat:</strong> 8 AM – 4 PM<br><strong>Sun:</strong> 8 AM – 2 PM</p></div>
+    <div class="card"><h3>📞 Contact</h3><p>Phone: <a href="tel:+15551234567">(555) 123-4567</a><br>Email: <a href="mailto:hello@pickandrollbread.com">hello@pickandrollbread.com</a><br>Instagram: @pickandrollbread</p><p style="font-size:14px;color:var(--brown-light)">✏️ Replace with your real phone/email</p></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div style="font-size:24px;font-weight:900">🍞 Pick and Roll Bread</div>
+      <p>Family-owned bakery. Fresh breads, cakes, cookies & pastries daily.</p>
+      <p><a href="#home">Home</a> • <a href="#menu">Menu</a> • <a href="#order">Order</a> • <a href="#visit">Visit</a></p>
+    </div>
+    <div><strong>Quick Help</strong><br><a href="#menu">Browse menu</a><br><a href="#order">Order pickup</a><br><a href="#reviews">Reviews</a></div>
+    <div><strong>Good to know</strong><br>• Pay at pickup<br>• 48 hrs for custom cakes<br>• Call for large / wedding orders</div>
+  </div>
+  <p style="text-align:center;margin-top:20px;opacity:.8">© 2026 Pick and Roll Bread • Made with ❤️ by family</p>
+</footer>
+
+<button id="toTop" aria-label="Back to top">↑</button>
+
+<script>
+// Mobile nav
+const ham = document.getElementById('hamburger');
+const nav = document.getElementById('mainNav');
+ham.addEventListener('click',()=>{
+  const open = nav.classList.toggle('open');
+  ham.setAttribute('aria-expanded', open);
+});
+// Close nav on link click
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+
+// Active link on scroll
+const sections = [...document.querySelectorAll('section[id]')];
+const links = [...nav.querySelectorAll('a')];
+window.addEventListener('scroll',()=>{
+  let cur='home';
+  sections.forEach(s=>{ if(scrollY >= s.offsetTop-120) cur=s.id });
+  links.forEach(a=>a.classList.toggle('active', a.getAttribute('href')==='#'+cur));
+  document.getElementById('toTop').style.display = scrollY>600?'block':'none';
+});
+document.getElementById('toTop').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+
+// Menu filter
+document.querySelectorAll('.filter-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    document.querySelectorAll('.menu-item').forEach(item=>{
+      item.style.display = (f==='all' || item.dataset.cat===f) ? '' : 'none';
+    });
+  });
+});
+
+// Cart
+let cart = [];
+function renderCart(){
+  const box = document.getElementById('cartItems');
+  const totalEl = document.getElementById('cartTotal');
+  if(!cart.length){ box.innerHTML='<p style="color:var(--brown-light)">Your basket is empty. Tap “+ Add” on any menu item!</p>'; totalEl.textContent='$0.00'; return; }
+  const counts={};
+  cart.forEach(i=>{ counts[i.name]=counts[i.name]||{...i,qty:0}; counts[i.name].qty++; });
+  box.innerHTML='';
+  Object.values(counts).forEach(c=>{
+    const div=document.createElement('div'); div.className='cart-item';
+    div.innerHTML=`<span><strong>${c.qty}×</strong> ${c.name}</span><span>$${(c.price*c.qty).toFixed(2)}</span>`;
+    box.appendChild(div);
+  });
+  const total = cart.reduce((s,i)=>s+i.price,0);
+  totalEl.textContent='$'+total.toFixed(2);
+}
+document.querySelectorAll('.add-btn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    cart.push({name:b.dataset.name, price:parseFloat(b.dataset.price)});
+    renderCart();
+    document.getElementById('order').scrollIntoView({behavior:'smooth',block:'nearest'});
+    b.textContent='✓ Added!';
+    setTimeout(()=>b.textContent='+ Add to Order',900);
+  });
+});
+document.getElementById('clearCart').addEventListener('click',()=>{cart=[];renderCart();});
+
+// Date min = today
+document.getElementById('date').min = new Date().toISOString().split('T')[0];
+
+// Order submit
+document.getElementById('orderForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=document.getElementById('name').value.trim();
+  const phone=document.getElementById('phone').value.trim();
+  const date=document.getElementById('date').value;
+  const time=document.getElementById('time').value;
+  if(!name||!phone||!date||!time){ alert('Please fill in your name, phone, pickup date and time.'); return; }
+  if(!cart.length){ alert('Your basket is empty — please add at least 1 item from the menu!'); document.getElementById('menu').scrollIntoView({behavior:'smooth'}); return; }
+  const total = cart.reduce((s,i)=>s+i.price,0).toFixed(2);
+  document.getElementById('orderNum').textContent = 'PRB-'+Math.floor(1000+Math.random()*9000);
+  const box=document.getElementById('successBox');
+  box.style.display='block';
+  box.innerHTML=`🎉 Thank you <strong>${name}</strong>! Your order of <strong>${cart.length} item(s) — $${total}</strong> for <strong>${date}, ${time}</strong> was received. We'll confirm at ${phone}. Order #<span>${document.getElementById('orderNum').textContent}</span>.`;
+  box.scrollIntoView({behavior:'smooth',block:'center'});
+  cart=[]; renderCart();
+});
+</script>
+<script>window.__CF$cv$params={r:'a63b8805ee594138',t:'MTc5NjIyNzA4OA==',u:'01a2377a4024773eba58c83cf8e9bfd0',ut:'KlSGLf8FFwy0U6i6Xlv7X9PGZKwl_CELfkT0k1UK6To-1796227088-1.2.1.1-gwEGjStXEpst3A5tKz.UNxmEZUmnxEVIRUxvkeGBu39hTQhG6.6h7xO3oMNRcEngC5YlQLLja0clFMGXZdY362Gd7wcDIYC09cJCHIZSw9g',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a63b8805ee594138',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script></body>
+</html>
